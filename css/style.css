@@ -1,0 +1,179 @@
+/* ============================================
+   css/style.css
+   All visual styling for Inventory Pro
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --primary: #0d6efd;
+  --card-radius: 12px;
+  --transition: 0.25s ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+/* ---------- Login Page ---------- */
+.login-bg {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a4abf 50%, #1e293b 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--card-radius);
+  border: none;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #0d6efd, #0a4abf);
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  margin: 0 auto;
+}
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+  border-radius: var(--card-radius) !important;
+  transition: transform var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); }
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.stat-number { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.stat-label  { font-size: 0.75rem; color: #64748b; }
+
+/* ---------- Section header accent ---------- */
+.section-header { border-left: 4px solid var(--primary); padding-left: 12px; }
+
+/* ---------- Cards ---------- */
+.card             { border-radius: var(--card-radius) !important; }
+.card-header      { border-radius: var(--card-radius) var(--card-radius) 0 0 !important; }
+
+/* ---------- Tables ---------- */
+.table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+.table td     { font-size: 0.85rem; }
+tbody tr      { transition: background var(--transition); }
+tbody tr:hover { background: #f8fafc !important; }
+
+/* ---------- Archived rows ---------- */
+.archived-row { opacity: 0.6; }
+.archived-row:hover { opacity: 0.85 !important; background: #fffbeb !important; }
+
+/* ---------- Status badges ---------- */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.status-ok       { background: #dcfce7; color: #16a34a; }
+.status-low      { background: #fef3c7; color: #d97706; }
+.status-out      { background: #fee2e2; color: #dc2626; }
+.role-badge-admin    { background: #fee2e2; color: #dc2626; }
+.role-badge-staff    { background: #dcfce7; color: #16a34a; }
+.role-badge-supplier { background: #fef3c7; color: #d97706; }
+
+/* ---------- PIN inputs ---------- */
+.pin-input {
+  width: 52px !important;
+  height: 52px !important;
+  padding: 0 !important;
+  font-size: 1.3rem !important;
+  text-align: center;
+  border-radius: 10px !important;
+}
+
+/* ---------- Action buttons in table ---------- */
+.action-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: opacity var(--transition);
+}
+.action-btn:hover { opacity: 0.75; }
+
+/* ---------- Toast ---------- */
+.toast { border-radius: 10px !important; min-width: 240px; }
+
+/* ---------- Modals ---------- */
+.modal-content { border-radius: var(--card-radius) !important; border: none; }
+
+/* ---------- Buttons & Inputs ---------- */
+.btn              { border-radius: 8px !important; font-size: 0.82rem; }
+.btn-sm           { padding: 5px 12px; }
+.form-control,
+.form-select      { border-radius: 8px !important; font-size: 0.85rem; border-color: #cbd5e1; }
+.form-control:focus,
+.form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,110,253,0.12); }
+
+/* ---------- Empty state ---------- */
+.empty-state      { text-align: center; padding: 40px 20px; color: #94a3b8; }
+.empty-state i    { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+
+/* ---------- Tab animation ---------- */
+.tab-section { animation: fadeUp 0.3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Low stock banner ---------- */
+#lowStockBanner { animation: slideDown 0.4s ease; }
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ---------- Welcome Banner ---------- */
+#welcomeBanner {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  animation: slideDown 0.4s ease;
+}
+#welcomeBanner.bg-warning { color: #1e293b !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+  .stat-number { font-size: 1.1rem; }
+  .stat-icon   { width: 38px; height: 38px; font-size: 16px; }
+}
